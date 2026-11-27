@@ -70,7 +70,7 @@ mvn clean install -P jar,dist -Dowasp.phase=none
 
 ## Configurazione
 
-Le proprietà si impostano in `application.properties`, da riga di comando (`-D<proprietà>=<valore>`) o con variabili d'ambiente. Alcune proprietà leggono una variabile dedicata, indicata nella colonna "Variabile d'ambiente"; le altre accettano la forma equivalente di Spring Boot (es. `spring.jpa.open-in-view` → `SPRING_JPA_OPEN_IN_VIEW`). Con l'immagine Docker si usano le variabili descritte in [Esecuzione con Docker](#esecuzione-con-docker).
+Le proprietà si impostano in `application.properties`, da riga di comando (`-D<proprietà>=<valore>`) o con variabili d'ambiente. Alcune proprietà leggono una variabile dedicata, indicata nella colonna "Variabile d'ambiente"; le altre accettano la forma equivalente di Spring Boot (es. `spring.jpa.open-in-view` → `SPRING_JPA_OPEN_IN_VIEW`). Con l'immagine Docker si usano le variabili descritte in [Esecuzione con Docker](#esecuzione-con-docker). Fanno eccezione le proprietà `spring.datasource.hikari.connection-*`: vedi [Database](#database).
 
 ### Server e API
 
@@ -112,11 +112,14 @@ Proprietà di [govpay-common-auth](https://github.com/link-it/govpay-common-auth
 | `spring.jpa.hibernate.ddl-auto` | `HIBERNATE_DDL_AUTO` | `validate` | Gestione dello schema: lasciare `validate` o `none`, lo schema è di GovPay |
 | `spring.jpa.open-in-view` | `SPRING_JPA_OPEN_IN_VIEW` | `false` | Sessione JPA limitata al servizio, non estesa alla vista |
 | `spring.jpa.mapping-resources` | `SPRING_JPA_MAPPING_RESOURCES` | - | Mapping ORM del database: `META-INF/orm-<h2\|hsql\|mysql\|oracle\|postgres\|sqlserver>.xml` (oggi vuoti; nel container impostata dall'entrypoint) |
-| `spring.datasource.hikari.minimum-idle` | `SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE` | `10` (`2` nel container) | Connessioni minime inattive del pool |
-| `spring.datasource.hikari.maximum-pool-size` | `SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE` | `10` (`5` nel container) | Connessioni massime del pool |
-| `spring.datasource.hikari.connection-timeout` | `SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT` | `30000` (`20000` nel container) | Attesa massima di una connessione, in ms |
-| `spring.datasource.hikari.idle-timeout` | `SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT` | `600000` (`10000` nel container) | Tempo dopo cui una connessione inattiva viene chiusa, in ms |
-| `spring.datasource.hikari.max-lifetime` | `SPRING_DATASOURCE_HIKARI_MAX_LIFETIME` | `1800000` (`600000` nel container) | Durata massima di una connessione, in ms |
+| `spring.datasource.hikari.minimum-idle` | `SPRING_DATASOURCE_HIKARI_MINIMUMIDLE` | `10` (`2` nel container) | Connessioni minime inattive del pool |
+| `spring.datasource.hikari.maximum-pool-size` | `SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE` | `10` (`5` nel container) | Connessioni massime del pool |
+| `spring.datasource.hikari.connection-timeout` | `SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT` | `30000` (`20000` nel container) | Attesa massima di una connessione, in ms |
+| `spring.datasource.hikari.idle-timeout` | `SPRING_DATASOURCE_HIKARI_IDLETIMEOUT` | `600000` (`10000` nel container) | Tempo dopo cui una connessione inattiva viene chiusa, in ms |
+| `spring.datasource.hikari.max-lifetime` | `SPRING_DATASOURCE_HIKARI_MAXLIFETIME` | `1800000` (`600000` nel container) | Durata massima di una connessione, in ms |
+| `spring.datasource.hikari.transaction-isolation` | `SPRING_DATASOURCE_HIKARI_TRANSACTIONISOLATION` | `TRANSACTION_READ_COMMITTED` | Isolamento delle transazioni, lo stesso del core GovPay. Valori: `TRANSACTION_READ_UNCOMMITTED`, `TRANSACTION_READ_COMMITTED`, `TRANSACTION_REPEATABLE_READ`, `TRANSACTION_SERIALIZABLE`. Senza questa proprietà vale il default del database, su MySQL `REPEATABLE-READ`; con `spring.datasource.jndi-name` vale quello del datasource dell'application server |
+
+Le proprietà `spring.datasource.hikari.connection-*` (es. `connection-timeout`) vanno scritte come variabile d'ambiente **senza** il trattino basso dopo `CONNECTION`: `SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT`, non `SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT`. Con il trattino basso Spring Boot cerca anche la proprietà `connection` del pool, apre una connessione prima di aver applicato la configurazione e l'avvio fallisce con `The configuration of the pool is sealed once started` sulla proprietà `transaction-isolation`.
 
 I driver JDBC non sono inclusi nel jar: vedi [Esecuzione](#esecuzione).
 
