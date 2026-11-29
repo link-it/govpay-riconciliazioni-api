@@ -2,7 +2,7 @@ package it.govpay.riconciliazioni;
 
 import java.util.TimeZone;
 
-import org.openapitools.jackson.nullable.JsonNullableModule;
+import org.openapitools.jackson.nullable.JsonNullableJackson3Module;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -40,8 +40,8 @@ public class GovPayRiconciliazioniApplication extends SpringBootServletInitializ
      * schemi OpenAPI con `nullable: true`).
      */
     @Bean
-    public JsonNullableModule jsonNullableModule() {
-        return new JsonNullableModule();
+    public JsonNullableJackson3Module jsonNullableModule() {
+        return new JsonNullableJackson3Module();
     }
 
 }
