@@ -37,7 +37,6 @@ La scansione delle immagini (Trivy come gate, Grype come report) e' descritta in
 | Secret | Uso | Obbligatorio |
 |--------|-----|--------------|
 | `SONAR_TOKEN` | analisi SonarCloud | Si' |
-| `GH_TOKEN` | creazione release e upload degli asset | Si' |
 | `DOCKERHUB_TOKEN` | push delle immagini su Docker Hub | Si' |
 | `NVD_API_KEY` | aggiornamento del database NVD | Consigliato |
 | `OSS_INDEX_PASSWORD` | analizzatore OSS Index | No |
