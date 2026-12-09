@@ -5,6 +5,14 @@
 	vuoto l'upload dei report della scansione dell'immagine falliva (gh exit
 	code 4) e il push dell'immagine Docker veniva saltato.
 
+2026-11-28  Giuliano Pintori <pintori@link.it>
+
+	* [Build] Compatibilita' con govpay-bom 2.1.0-SNAPSHOT (Spring Boot 4.2,
+	Swagger Core 3.0): il bean JsonNullableModule (Jackson 2) diventa
+	JsonNullableJackson3Module, il modulo che il mapper Jackson 3 di Spring
+	Boot registra davvero. Con Swagger Core 3.0 jackson-databind 2 non
+	arriva piu' transitivamente.
+
 2026-11-27  Giuliano Pintori <pintori@link.it>
 
 	* [Database] Isolamento delle transazioni READ_COMMITTED, come il core
